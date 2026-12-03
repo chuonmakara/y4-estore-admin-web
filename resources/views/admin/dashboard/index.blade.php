@@ -46,8 +46,6 @@ $products = [
     <meta name="theme-color" content="#0b7285">
     <title>Dashboard | E-Store Admin</title>
     <style>{!! file_get_contents(resource_path('views/admin/dashboard/styles.css')) !!}</style>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="scripts.js">
 </head>
 
 <body>
@@ -120,6 +118,10 @@ $products = [
             <circle cx="12" cy="12" r="1" />
             <circle cx="19" cy="12" r="1" />
         </symbol>
+        <symbol id="icon-logout" viewBox="0 0 24 24">
+            <path d="M10 17l5-5-5-5M15 12H3" />
+            <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+        </symbol>
         <symbol id="icon-check" viewBox="0 0 24 24">
             <path d="m5 12 4 4L19 6" />
         </symbol>
@@ -183,12 +185,14 @@ $products = [
                     <p>Visit the help center for tips on managing your store.</p>
                 </div>
                 <div class="sidebar-user">
-                    <span class="avatar">JD</span>
-                    <div class="sidebar-user-info"><strong>Jordan Davis</strong><span>Store administrator</span></div>
-                    <button class="icon-button" type="button" aria-label="More account options"
-                        data-toast="Account menu is for demonstration only."><svg class="icon">
-                            <use href="#icon-more"></use>
-                        </svg></button>
+                    <span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
+                    <div class="sidebar-user-info"><strong>{{ auth()->user()->name }}</strong><span>{{ auth()->user()->role ?? 'Store team' }}</span></div>
+                    <form class="logout-form" method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="icon-button" type="submit" aria-label="Sign out" title="Sign out">
+                            <svg class="icon"><use href="#icon-logout"></use></svg>
+                        </button>
+                    </form>
                 </div>
             </div>
         </aside>
@@ -211,10 +215,10 @@ $products = [
                         data-toast="You're all caught up on notifications."><svg class="icon">
                             <use href="#icon-bell"></use>
                         </svg><span class="notification-dot"></span></button>
-                    <div class="profile" aria-label="Signed in as Jordan Davis">
-                        <span class="avatar">JD</span>
-                        <div><span class="profile-name">Jordan Davis</span><span
-                                class="profile-role">Administrator</span></div>
+                    <div class="profile" aria-label="Signed in as {{ auth()->user()->name }}">
+                        <span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
+                        <div><span class="profile-name">{{ auth()->user()->name }}</span><span
+                                class="profile-role">{{ auth()->user()->role ?? 'Store team' }}</span></div>
                     </div>
                 </div>
             </header>
@@ -223,7 +227,7 @@ $products = [
                     <div>
                         <div class="eyebrow">Store overview</div>
                         <h1 id="page-title">Dashboard</h1>
-                        <p class="welcome">Welcome back, Admin! Here's what's happening with your store.</p>
+                        <p class="welcome">Welcome back, {{ auth()->user()->name }}! Here's what's happening with your store.</p>
                     </div>
                     <div class="sample-note"><svg class="icon">
                             <use href="#icon-help"></use>

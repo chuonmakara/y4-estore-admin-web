@@ -1,0 +1,343 @@
+        :root {
+            color-scheme: light;
+            --teal: #0b7285;
+            --teal-dark: #075c6b;
+            --mint: #5eead4;
+            --coral: #ff7f50;
+            --ink: #172b3a;
+            --muted: #748391;
+            --line: #e2e9ed;
+            --page: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: grid;
+            min-width: 320px;
+            min-height: 100vh;
+            place-items: center;
+            margin: 0;
+            padding: 28px 18px;
+            background:
+                radial-gradient(ellipse at 12% 10%, rgba(94, 234, 212, .16), transparent 34%),
+                radial-gradient(ellipse at 90% 92%, rgba(11, 114, 133, .11), transparent 33%),
+                var(--page);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid rgba(11, 114, 133, .24);
+            outline-offset: 2px;
+        }
+
+        .login-shell {
+            width: min(100%, 430px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            margin-bottom: 25px;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--teal);
+            box-shadow: 0 7px 18px rgba(11, 114, 133, .2);
+            color: #fff;
+        }
+
+        .brand-mark svg {
+            width: 23px;
+            height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 780;
+            letter-spacing: -.7px;
+        }
+
+        .brand-name span {
+            color: var(--teal);
+        }
+
+        .card {
+            padding: 34px 36px 29px;
+            border: 1px solid rgba(226, 233, 237, .9);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .96);
+            box-shadow: 0 16px 48px rgba(24, 48, 65, .09);
+        }
+
+        .eyebrow {
+            margin-bottom: 9px;
+            color: var(--teal);
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: 1.1px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 25px;
+            font-weight: 760;
+            letter-spacing: -.8px;
+            text-align: center;
+        }
+
+        .intro {
+            margin: 9px 0 26px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .form-fields {
+            display: grid;
+            gap: 17px;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 7px;
+            color: #40515d;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            height: 46px;
+            padding: 0 13px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #fff;
+            color: var(--ink);
+            font-size: 13px;
+            transition: border-color .16s ease, box-shadow .16s ease;
+        }
+
+        .input-wrap input::placeholder {
+            color: #a7b1b8;
+        }
+
+        .input-wrap input:focus {
+            border-color: var(--teal);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(11, 114, 133, .1);
+        }
+
+        .input-wrap input[aria-invalid="true"] {
+            border-color: #dd7968;
+        }
+
+        .password-input {
+            padding-right: 48px !important;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 7px;
+            display: grid;
+            width: 34px;
+            height: 34px;
+            transform: translateY(-50%);
+            place-items: center;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: #8997a1;
+            cursor: pointer;
+        }
+
+        .toggle-password:hover {
+            background: #f3f7f8;
+            color: var(--teal);
+        }
+
+        .toggle-password svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .field-error {
+            margin: 6px 0 0;
+            color: #ba5549;
+            font-size: 11px;
+            line-height: 1.45;
+        }
+
+        .alert {
+            display: flex;
+            gap: 9px;
+            margin: 0 0 18px;
+            padding: 11px 12px;
+            border: 1px solid #f1d8d2;
+            border-radius: 9px;
+            background: #fff7f4;
+            color: #a94e41;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .alert svg {
+            width: 16px;
+            height: 16px;
+            flex: 0 0 auto;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 1px 0 2px;
+        }
+
+        .remember-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #62727d;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .remember-label input {
+            width: 15px;
+            height: 15px;
+            margin: 0;
+            accent-color: var(--teal);
+        }
+
+        .submit-button {
+            display: flex;
+            width: 100%;
+            min-height: 46px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-top: 3px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--teal);
+            box-shadow: 0 5px 12px rgba(11, 114, 133, .16);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-1px);
+            background: var(--teal-dark);
+            box-shadow: 0 7px 16px rgba(11, 114, 133, .2);
+        }
+
+        .submit-button svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin: 20px 0 0;
+            color: #87949d;
+            font-size: 10px;
+        }
+
+        .security-note svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: #42a18f;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .footer {
+            margin-top: 20px;
+            color: #8c99a2;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 22px 14px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .card {
+                padding: 29px 22px 25px;
+                border-radius: 15px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
