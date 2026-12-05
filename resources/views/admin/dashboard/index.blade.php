@@ -1,3 +1,7 @@
+@extends('layouts.admin')
+
+@section('page-title', 'Dashboard')
+
 @php
 // Demonstration data: replace these arrays with database-backed values when integrating the dashboard.
 $metrics = [
@@ -37,18 +41,7 @@ $products = [
 ['name' => 'Classic Cotton Shirt', 'category' => 'Apparel', 'units' => '189', 'revenue' => '$9,450', 'art' => 'shirt'],
 ];
 @endphp
-<!doctype html>
-<html lang="en">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0b7285">
-    <title>Dashboard | E-Store Admin</title>
-    <style>{!! file_get_contents(resource_path('views/admin/dashboard/styles.css')) !!}</style>
-</head>
-
-<body>
+@section('icon-sprite')
     <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"
         aria-hidden="true" focusable="false">
         <symbol id="icon-store" viewBox="0 0 24 24">
@@ -138,91 +131,9 @@ $products = [
             <path d="m8 4 4 4 4-4" />
         </symbol>
     </svg>
+@endsection
 
-    <div class="app-shell">
-        <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-            <a class="brand" href="#" aria-label="E-Store home">
-                <span class="brand-mark"><svg class="icon">
-                        <use href="#icon-store"></use>
-                    </svg></span>
-                <span class="brand-name">e<span>store</span></span>
-            </a>
-            <div class="nav-caption">Workspace</div>
-            <nav aria-label="Admin">
-                <ul class="nav-list">
-                    <li><a class="nav-link active" href="#" aria-current="page"><svg class="icon">
-                                <use href="#icon-grid"></use>
-                            </svg>Dashboard</a></li>
-                    <li><a class="nav-link" href="#" data-demo="Orders"><svg class="icon">
-                                <use href="#icon-shopping-bag"></use>
-                            </svg>Orders</a></li>
-                    <li><a class="nav-link" href="#" data-demo="Products"><svg class="icon">
-                                <use href="#icon-box"></use>
-                            </svg>Products</a></li>
-                    <li><a class="nav-link" href="#" data-demo="Customers"><svg class="icon">
-                                <use href="#icon-users"></use>
-                            </svg>Customers</a></li>
-                    <li><a class="nav-link" href="#" data-demo="Reports"><svg class="icon">
-                                <use href="#icon-chart"></use>
-                            </svg>Reports</a></li>
-                    <li><a class="nav-link" href="#" data-demo="Payments"><svg class="icon">
-                                <use href="#icon-credit-card"></use>
-                            </svg>Payments</a></li>
-                </ul>
-            </nav>
-            <div class="sidebar-bottom">
-                <div class="nav-caption">Preferences</div>
-                <ul class="nav-list">
-                    <li><a class="nav-link" href="#" data-demo="Settings"><svg class="icon">
-                                <use href="#icon-settings"></use>
-                            </svg>Settings</a></li>
-                </ul>
-                <div class="help-card">
-                    <span class="help-icon"><svg class="icon">
-                            <use href="#icon-help"></use>
-                        </svg></span>
-                    <strong>Need a hand?</strong>
-                    <p>Visit the help center for tips on managing your store.</p>
-                </div>
-                <div class="sidebar-user">
-                    <span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
-                    <div class="sidebar-user-info"><strong>{{ auth()->user()->name }}</strong><span>{{ auth()->user()->role ?? 'Store team' }}</span></div>
-                    <form class="logout-form" method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button class="icon-button" type="submit" aria-label="Sign out" title="Sign out">
-                            <svg class="icon"><use href="#icon-logout"></use></svg>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </aside>
-        <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
-        <main class="main">
-            <header class="topbar">
-                <div class="topbar-left">
-                    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation"
-                        aria-expanded="false" aria-controls="sidebar"><svg class="icon">
-                            <use href="#icon-menu"></use>
-                        </svg></button>
-                    <span class="crumb">Workspace</span><span class="crumb">/</span><span
-                        class="crumb-current">Dashboard</span>
-                </div>
-                <div class="topbar-actions">
-                    <span class="date-label"><svg class="icon">
-                            <use href="#icon-calendar"></use>
-                        </svg>{{ now()->format('D, M j, Y') }}</span>
-                    <button class="icon-button" type="button" aria-label="Notifications"
-                        data-toast="You're all caught up on notifications."><svg class="icon">
-                            <use href="#icon-bell"></use>
-                        </svg><span class="notification-dot"></span></button>
-                    <div class="profile" aria-label="Signed in as {{ auth()->user()->name }}">
-                        <span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
-                        <div><span class="profile-name">{{ auth()->user()->name }}</span><span
-                                class="profile-role">{{ auth()->user()->role ?? 'Store team' }}</span></div>
-                    </div>
-                </div>
-            </header>
-            <div class="content">
+@section('content')
                 <section class="page-heading" aria-labelledby="page-title">
                     <div>
                         <div class="eyebrow">Store overview</div>
@@ -475,13 +386,8 @@ $products = [
                                 </svg></span><strong>View reports</strong></button>
                     </div>
                 </section>
-            </div>
-        </main>
-    </div>
-    <div class="toast" id="toast" role="status" aria-live="polite"><svg class="icon">
-            <use href="#icon-check"></use>
-        </svg><span id="toastMessage"></span></div>
-    <script>{!! file_get_contents(resource_path('views/admin/dashboard/scripts.js')) !!}</script>
-</body>
+@endsection
 
-</html>
+@push('scripts')
+    <script>{!! file_get_contents(resource_path('views/admin/dashboard/scripts.js')) !!}</script>
+@endpush

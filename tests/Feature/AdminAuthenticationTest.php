@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -49,6 +50,18 @@ class AdminAuthenticationTest extends TestCase
             'no-store',
             $dashboard->headers->get('Cache-Control')
         );
+    }
+
+    public function test_database_seeder_provisions_an_admin_who_can_sign_in(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $this->post(route('login.store'), [
+            'email' => 'admin@gmail.com',
+            'password' => '88889999',
+        ])->assertRedirect(route('dashboard'));
+
+        $this->assertAuthenticated();
     }
 
     public function test_invalid_credentials_return_a_clear_error_without_authenticating(): void

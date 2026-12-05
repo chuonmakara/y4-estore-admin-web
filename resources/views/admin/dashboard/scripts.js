@@ -117,6 +117,13 @@
                     showToast(button.getAttribute('data-toast'));
                 });
             });
+            document.querySelectorAll('[data-confirm-logout]').forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!window.confirm('Are you sure you want to sign out?')) {
+                        event.preventDefault();
+                    }
+                });
+            });
             document.querySelectorAll('[data-demo]').forEach(function (link) {
                 link.addEventListener('click', function (event) {
                     event.preventDefault();

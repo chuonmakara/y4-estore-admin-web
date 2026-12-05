@@ -71,6 +71,8 @@
             display: flex;
             width: 248px;
             flex-direction: column;
+            overflow-y: auto;
+            overscroll-behavior-y: contain;
             padding: 25px 16px 18px;
             background: #fff;
             border-right: 1px solid var(--line);
