@@ -1631,3 +1631,113 @@
                 transition-duration: .01ms !important;
             }
         }
+
+        .data-status {
+            align-self: center;
+            padding: 8px 11px;
+            border: 1px solid #f1dfd7;
+            border-radius: 8px;
+            background: #fff8f4;
+            color: #a35b3c;
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        .data-source-note {
+            margin: 0 0 18px;
+            padding: 13px 16px;
+            border: 1px solid #f1dfd7;
+            border-left: 3px solid #d88b68;
+            border-radius: 9px;
+            background: #fffaf7;
+            color: #775f53;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .metric-groups {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .metric-group {
+            min-width: 0;
+            padding: 20px;
+        }
+
+        .metric-group-header {
+            margin-bottom: 17px;
+        }
+
+        .metric-group-header h2 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 720;
+            letter-spacing: -.2px;
+        }
+
+        .metric-group-header p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .metric-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin: 0;
+        }
+
+        .metric-item {
+            min-width: 0;
+            padding: 12px 13px;
+            border: 1px solid #edf0f2;
+            border-radius: 9px;
+            background: #fbfcfd;
+        }
+
+        .metric-item dt {
+            color: #70808c;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .metric-item dd {
+            margin: 8px 0 0;
+            color: #8a969f;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        @media (max-width: 920px) {
+            .metric-groups {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-heading {
+                align-items: flex-start;
+            }
+
+            .data-status {
+                max-width: 118px;
+                text-align: center;
+                line-height: 1.35;
+            }
+
+            .metric-group {
+                padding: 16px;
+            }
+
+            .metric-list {
+                gap: 8px;
+            }
+
+            .metric-item {
+                padding: 11px;
+            }
+        }
