@@ -14,7 +14,10 @@ $productCount = method_exists($productRows, 'total') ? $productRows->total() : c
         <h1 id="products-title">Products</h1>
         <p>Manage product details, pricing, categories, brands, and SKUs.</p>
     </div>
-    <a class="product-list-primary" href="{{ route('products.create') }}">+ Add product</a>
+    <div class="product-list-heading-actions">
+        <a class="product-list-secondary" href="{{ route('catalog.index') }}">Manage categories &amp; brands</a>
+        <a class="product-list-primary" href="{{ route('products.create') }}">+ Add product</a>
+    </div>
 </section>
 
 @if (session('success'))
@@ -48,11 +51,30 @@ $productCount = method_exists($productRows, 'total') ? $productRows->total() : c
                 @foreach ($productRows as $product)
                 @php
                 $status = strtolower($product->status ?? 'inactive');
+                $thumbnail = $product->images->firstWhere('image_type', 'thumbnail')
+                    ?? $product->images->firstWhere('image_type', 'main')
+                    ?? $product->images->first();
                 @endphp
                 <tr>
                     <td>
-                        <div class="product-table-name">{{ $product->name ?? 'Unnamed product' }}</div>
-                        <div class="product-table-id">ID: {{ $product->id ?? '—' }}</div>
+                        <div class="product-table-item">
+                            <div class="product-table-thumbnail">
+                                @if ($thumbnail)
+                                    <img src="{{ $thumbnail->image_url }}"
+                                        alt="{{ $product->name ?? 'Product' }} thumbnail" loading="lazy" decoding="async">
+                                @else
+                                    <svg class="product-table-no-image" viewBox="0 0 24 24" aria-label="No image available">
+                                        <rect x="3" y="3" width="18" height="18" rx="3" />
+                                        <circle cx="8.5" cy="8.5" r="1.5" />
+                                        <path d="m21 15-5-5L5 21" />
+                                    </svg>
+                                @endif
+                            </div>
+                            <div>
+                                <div class="product-table-name">{{ $product->name ?? 'Unnamed product' }}</div>
+                                <div class="product-table-id">ID: {{ $product->id ?? '—' }}</div>
+                            </div>
+                        </div>
                     </td>
                     <td>{{ $product->category->name ?? '—' }}</td>
                     <td>{{ $product->brand->name ?? '—' }}</td>
@@ -102,6 +124,26 @@ $productCount = method_exists($productRows, 'total') ? $productRows->total() : c
         background: var(--admin-primary);
         color: #fff;
         font-weight: 800;
+        text-decoration: none;
+    }
+
+    .product-list-heading-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .product-list-secondary {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--admin-line);
+        border-radius: 8px;
+        padding: 0 16px;
+        background: #fff;
+        color: var(--admin-ink);
+        font-weight: 750;
         text-decoration: none;
     }
 
@@ -181,6 +223,41 @@ $productCount = method_exists($productRows, 'total') ? $productRows->total() : c
     .product-table-name {
         color: var(--admin-ink);
         font-weight: 800;
+    }
+
+    .product-table-item {
+        display: flex;
+        min-width: 210px;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .product-table-thumbnail {
+        display: grid;
+        width: 52px;
+        height: 52px;
+        flex: 0 0 auto;
+        overflow: hidden;
+        place-items: center;
+        border: 1px solid #e8edf1;
+        border-radius: 9px;
+        background: #f8fafb;
+    }
+
+    .product-table-thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .product-table-no-image {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: #a0acb7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.5;
     }
 
     .product-table-id {

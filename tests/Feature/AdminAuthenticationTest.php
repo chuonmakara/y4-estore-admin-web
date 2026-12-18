@@ -28,6 +28,20 @@ class AdminAuthenticationTest extends TestCase
             ->assertRedirect(route('dashboard'));
     }
 
+    public function test_login_page_lists_database_emails_without_exposing_passwords(): void
+    {
+        User::factory()->create([
+            'email' => 'makara@gmail.com',
+            'password' => 'private-password',
+        ]);
+
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('Account emails')
+            ->assertSee('makara@gmail.com')
+            ->assertDontSee('private-password');
+    }
+
     public function test_valid_credentials_authenticate_and_remember_user(): void
     {
         $user = User::factory()->create([

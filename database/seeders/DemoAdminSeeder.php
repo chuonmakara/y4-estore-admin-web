@@ -13,7 +13,7 @@ class DemoAdminSeeder extends Seeder
     {
         $email = 'admin@gmail.com';
         $attributes = [
-            'name' => 'System Administrator',
+            'name' => 'Demo Admin',
             'password' => Hash::make('88889999'),
         ];
 
@@ -21,7 +21,7 @@ class DemoAdminSeeder extends Seeder
             $attributes['role'] = 'Admin';
         }
 
-        User::updateOrCreate(
+        User::firstOrCreate(
             ['email' => $email],
             $attributes,
         );

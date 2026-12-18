@@ -26,8 +26,14 @@ class StoreProductRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'category_id' => ['nullable', 'integer', 'exists:categories,id'],
-            'brand_id' => ['nullable', 'integer', 'exists:brands,id'],
+            'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'brand_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('brands', 'id'),
+                Rule::exists('brand_category', 'brand_id')
+                    ->where(fn ($query) => $query->where('category_id', $this->input('category_id'))),
+            ],
             'model' => ['nullable', 'string', 'max:255'],
             'cost_price' => ['required', 'numeric', 'min:0'],
             'selling_price' => ['required', 'numeric', 'min:0'],
@@ -43,6 +49,13 @@ class StoreProductRequest extends FormRequest
             'sku' => ['required', 'string', 'max:100', 'unique:product_skus,sku'],
             'barcode' => ['nullable', 'string', 'max:100', 'unique:product_skus,barcode'],
             'sku_status' => ['required', Rule::in(['active', 'inactive'])],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'brand_id.exists' => 'The selected brand must be associated with the selected category.',
         ];
     }
 }

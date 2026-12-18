@@ -15,6 +15,10 @@
         </div>
     </section>
 
+    @if (session('success'))
+        <p class="inventory-feedback inventory-feedback-success" role="status">{{ session('success') }}</p>
+    @endif
+
     <nav class="inventory-tabs" aria-label="Inventory sections">
         <a class="active" href="{{ route('inventory.index') }}" aria-current="page">Stock Management</a>
         <a href="{{ route('inventory.stock-in') }}">Stock In</a>
@@ -26,12 +30,57 @@
         <div class="inventory-panel-header">
             <div>
                 <h2>Product stock</h2>
-                <p>{{ count($stocks) }} products</p>
+                <p>{{ count($stocks) }} {{ count($stocks) === 1 ? 'product' : 'products' }} tracked</p>
             </div>
             <label class="inventory-search">
                 <span class="sr-only">Search inventory</span>
                 <input type="search" placeholder="Search product..." data-inventory-search>
             </label>
+        </div>
+        <div class="inventory-entry-panel">
+            <h2>Add opening stock</h2>
+            @if ($products->isNotEmpty())
+                <form class="inventory-entry-form" method="POST" action="{{ route('inventory.store') }}">
+                    @csrf
+                    <label>
+                        Product
+                        <select name="product_id" required>
+                            <option value="">Select a product</option>
+                            @foreach ($products as $product)
+                                <option value="{{ $product->id }}" @selected(old('product_id') == $product->id)>
+                                    {{ $product->name }} (ID: {{ $product->id }})
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('product_id')<span class="inventory-field-error">{{ $message }}</span>@enderror
+                    </label>
+                    <label>
+                        Quantity
+                        <input type="number" name="quantity" min="0" step="1" value="{{ old('quantity', 0) }}" required>
+                        @error('quantity')<span class="inventory-field-error">{{ $message }}</span>@enderror
+                    </label>
+                    <label>
+                        Reserved stock
+                        <input type="number" name="reserved_quantity" min="0" step="1"
+                            value="{{ old('reserved_quantity', 0) }}" required>
+                        @error('reserved_quantity')<span class="inventory-field-error">{{ $message }}</span>@enderror
+                    </label>
+                    <label>
+                        Minimum stock
+                        <input type="number" name="minimum_quantity" min="0" step="1"
+                            value="{{ old('minimum_quantity', 0) }}" required>
+                        @error('minimum_quantity')<span class="inventory-field-error">{{ $message }}</span>@enderror
+                    </label>
+                    <button class="inventory-button" type="submit">Save opening stock</button>
+                </form>
+            @else
+                <p class="inventory-form-hint">
+                    {{ count($stocks) ? 'All products already have stock records.' : 'Create a product before adding its opening stock.' }}
+                </p>
+            @endif
+            @if ($errors->any())
+                <p class="inventory-feedback inventory-feedback-error" role="alert">{{ $errors->first() }}</p>
+            @endif
         </div>
         <div class="inventory-table-wrap">
             <table class="inventory-table">
@@ -46,7 +95,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($stocks as $stock)
+                    @forelse ($stocks as $stock)
                         <tr data-inventory-row>
                             <td>
                                 <strong>{{ $stock['product_id'] }}</strong>
@@ -58,7 +107,9 @@
                             <td>{{ $stock['minimum'] }}</td>
                             <td>{{ $stock['updated'] }}</td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr><td colspan="6">No stock records yet. Add opening stock for a product to get started.</td></tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

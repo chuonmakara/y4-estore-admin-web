@@ -9,6 +9,8 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Arr;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
@@ -16,7 +18,7 @@ class ProductController extends Controller
     public function index()
     {
         return view('admin.products.index', [
-            'products' => Product::with(['category', 'brand', 'skuRecord'])
+            'products' => Product::with(['category', 'brand', 'skuRecord', 'images'])
                 ->orderByDesc('id')
                 ->paginate(15),
         ]);
@@ -24,9 +26,15 @@ class ProductController extends Controller
 
     public function create()
     {
+        $categories = Category::query()
+            ->where('status', 'active')
+            ->with(['brands' => fn (BelongsToMany $query) => $query->where('status', 'active')->orderBy('name')])
+            ->orderBy('name')
+            ->get();
+
         return view('admin.products.create', [
-            'categories' => Category::where('status', 'active')->orderBy('name')->get(),
-            'brands' => Brand::where('status', 'active')->orderBy('name')->get(),
+            'categories' => $categories,
+            'brandOptionsByCategory' => $this->brandOptionsByCategory($categories),
         ]);
     }
 
@@ -73,11 +81,15 @@ class ProductController extends Controller
     public function edit(Product $product)
     {
         $product->load(['images', 'specifications', 'skuRecord']);
+        $categories = Category::query()
+            ->with(['brands' => fn (BelongsToMany $query) => $query->orderBy('name')])
+            ->orderBy('name')
+            ->get();
 
         return view('admin.products.edit', [
             'product' => $product,
-            'categories' => Category::orderBy('name')->get(),
-            'brands' => Brand::orderBy('name')->get(),
+            'categories' => $categories,
+            'brandOptionsByCategory' => $this->brandOptionsByCategory($categories),
         ]);
     }
 
@@ -143,5 +155,18 @@ class ProductController extends Controller
                 'specification_value' => $specification['value'],
             ]);
         }
+    }
+
+    /**
+     * @return array<int, array<int, array{id: int, name: string}>>
+     */
+    private function brandOptionsByCategory(Collection $categories): array
+    {
+        return $categories->mapWithKeys(fn (Category $category) => [
+            $category->id => $category->brands
+                ->map(fn (Brand $brand) => ['id' => $brand->id, 'name' => $brand->name])
+                ->values()
+                ->all(),
+        ])->all();
     }
 }

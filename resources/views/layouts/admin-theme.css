@@ -1,0 +1,541 @@
+:root {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] .admin-layout .logout-dialog-card,
+:root[data-theme="dark"] .app-shell .logout-dialog-card {
+    border-color: #34434e;
+    background: #202c35;
+    color: #e5edf2;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --teal: #55c5d2;
+    --teal-dark: #36a5b4;
+    --ink: #e5edf2;
+    --muted: #a4b2bd;
+    --line: #34434e;
+    --surface: #202c35;
+    --page: #151e25;
+    --admin-primary: #55c5d2;
+    --admin-primary-dark: #36a5b4;
+    --admin-page: #151e25;
+    --admin-line: #34434e;
+    --admin-ink: #e5edf2;
+    --admin-muted: #a4b2bd;
+}
+
+html[lang="km"],
+html[lang="km"] body {
+    font-family: "Noto Sans Khmer", "Khmer OS System", "Leelawadee UI", system-ui, sans-serif;
+}
+
+.admin-preference-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-profile-menu:not([open]) .admin-profile-dropdown {
+    display: none;
+}
+
+.admin-preference-theme,
+.admin-preference-language select {
+    min-height: 34px;
+    border: 1px solid #d5dfe4;
+    border-radius: 8px;
+    background: #fff;
+    color: #425466;
+    font: inherit;
+    font-size: 11px;
+}
+
+.admin-preference-theme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 10px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.admin-preference-theme svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.admin-preference-language {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #748391;
+    font-size: 11px;
+}
+
+.admin-preference-language select {
+    padding: 0 7px;
+    cursor: pointer;
+}
+
+.admin-preference-theme:focus-visible,
+.admin-preference-language select:focus-visible {
+    outline: 3px solid rgba(11, 114, 133, .3);
+    outline-offset: 2px;
+}
+
+:root[data-theme="dark"] .admin-layout {
+    --admin-primary: #55c5d2;
+    --admin-primary-dark: #36a5b4;
+    --admin-page: #151e25;
+    --admin-line: #34434e;
+    --admin-ink: #e5edf2;
+    --admin-muted: #a4b2bd;
+    background: var(--admin-page);
+    color: var(--admin-ink);
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .app-shell {
+    background: var(--page);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] .admin-layout .admin-sidebar,
+:root[data-theme="dark"] .admin-layout .admin-header,
+:root[data-theme="dark"] .admin-layout .admin-empty-card,
+:root[data-theme="dark"] .admin-layout .admin-icon-button,
+:root[data-theme="dark"] .admin-layout .admin-menu-toggle,
+:root[data-theme="dark"] .admin-layout .admin-profile-dropdown,
+:root[data-theme="dark"] .admin-layout .admin-toast,
+:root[data-theme="dark"] .admin-layout .inventory-panel,
+:root[data-theme="dark"] .admin-layout .catalog-card,
+:root[data-theme="dark"] .admin-layout .catalog-back-link,
+:root[data-theme="dark"] .admin-layout .product-list-card,
+:root[data-theme="dark"] .admin-layout .product-list-secondary,
+:root[data-theme="dark"] .admin-layout .product-form-card,
+:root[data-theme="dark"] .admin-layout .product-edit-card,
+:root[data-theme="dark"] .admin-layout .product-detail-card,
+:root[data-theme="dark"] .admin-layout .product-secondary-button,
+:root[data-theme="dark"] .admin-layout .product-edit-secondary,
+:root[data-theme="dark"] .admin-layout .product-detail-secondary,
+:root[data-theme="dark"] .admin-layout .inventory-button-secondary,
+:root[data-theme="dark"] .admin-layout .inventory-search input,
+:root[data-theme="dark"] .admin-layout .catalog-form input,
+:root[data-theme="dark"] .admin-layout .catalog-form textarea,
+:root[data-theme="dark"] .admin-layout .product-field input,
+:root[data-theme="dark"] .admin-layout .product-field select,
+:root[data-theme="dark"] .admin-layout .product-field textarea,
+:root[data-theme="dark"] .admin-layout .product-edit-field input,
+:root[data-theme="dark"] .admin-layout .product-edit-field select,
+:root[data-theme="dark"] .admin-layout .product-edit-field textarea,
+:root[data-theme="dark"] .admin-layout .inventory-entry-form input,
+:root[data-theme="dark"] .admin-layout .inventory-entry-form select,
+:root[data-theme="dark"] .admin-layout .product-remove-button,
+:root[data-theme="dark"] .admin-layout .product-edit-remove,
+:root[data-theme="dark"] .admin-layout .product-table-thumbnail,
+:root[data-theme="dark"] .admin-layout .product-table th {
+    border-color: var(--admin-line);
+    background-color: #202c35;
+    color: var(--admin-ink);
+}
+
+:root[data-theme="dark"] .admin-layout .inventory-entry-panel,
+:root[data-theme="dark"] .admin-layout .product-table th {
+    background-color: #1b2730;
+}
+
+:root[data-theme="dark"] .admin-layout .settings-card,
+:root[data-theme="dark"] .admin-layout .settings-field input,
+:root[data-theme="dark"] .admin-layout .settings-field select,
+:root[data-theme="dark"] .admin-layout .settings-field textarea {
+    border-color: var(--admin-line);
+    background: #202c35;
+    color: var(--admin-ink);
+}
+
+:root[data-theme="dark"] .admin-layout .settings-option {
+    border-color: var(--admin-line);
+}
+
+:root[data-theme="dark"] .admin-layout .settings-feedback-success {
+    border-color: #276247;
+    background: #18392c;
+    color: #a8e7c4;
+}
+
+:root[data-theme="dark"] .admin-layout .settings-feedback-error {
+    border-color: #74434a;
+    background: #3a252b;
+    color: #ffb8bd;
+}
+
+:root[data-theme="dark"] .admin-layout .admin-nav-link,
+:root[data-theme="dark"] .admin-layout .admin-profile-role,
+:root[data-theme="dark"] .admin-layout .admin-date,
+:root[data-theme="dark"] .admin-layout .admin-page-heading p,
+:root[data-theme="dark"] .admin-layout .catalog-card header p,
+:root[data-theme="dark"] .admin-layout .catalog-form label,
+:root[data-theme="dark"] .admin-layout .catalog-category-options legend,
+:root[data-theme="dark"] .admin-layout .product-field label,
+:root[data-theme="dark"] .admin-layout .product-edit-field label,
+:root[data-theme="dark"] .admin-layout .product-table td,
+:root[data-theme="dark"] .admin-layout .inventory-table th,
+:root[data-theme="dark"] .admin-layout .inventory-entry-form label,
+:root[data-theme="dark"] .admin-layout .inventory-table td,
+:root[data-theme="dark"] .admin-layout .product-detail-grid dd,
+:root[data-theme="dark"] .admin-layout .product-detail-grid dt {
+    color: #c1cdd5;
+}
+
+:root[data-theme="dark"] .admin-layout .admin-empty-card,
+:root[data-theme="dark"] .admin-layout .product-table tbody tr,
+:root[data-theme="dark"] .admin-layout .inventory-table tbody tr,
+:root[data-theme="dark"] .admin-layout .product-detail-grid > div,
+:root[data-theme="dark"] .admin-layout .product-specification-list > div {
+    border-color: var(--admin-line);
+}
+
+:root[data-theme="dark"] .admin-layout .product-table th,
+:root[data-theme="dark"] .admin-layout .inventory-table th,
+:root[data-theme="dark"] .admin-layout .inventory-table th,
+:root[data-theme="dark"] .admin-layout .admin-header,
+:root[data-theme="dark"] .admin-layout .admin-footer,
+:root[data-theme="dark"] .admin-layout .admin-nav-caption {
+    border-color: var(--admin-line);
+}
+
+:root[data-theme="dark"] .admin-layout .product-table tbody tr:hover,
+:root[data-theme="dark"] .admin-layout .inventory-table tbody tr:hover,
+:root[data-theme="dark"] .admin-layout .admin-nav-link:hover,
+:root[data-theme="dark"] .admin-layout .admin-nav-link.active,
+:root[data-theme="dark"] .admin-layout .help-card,
+:root[data-theme="dark"] .admin-layout .catalog-list li,
+:root[data-theme="dark"] .admin-layout .product-list-toolbar,
+:root[data-theme="dark"] .admin-layout .product-card-header,
+:root[data-theme="dark"] .admin-layout .product-edit-card > header,
+:root[data-theme="dark"] .admin-layout .product-detail-card > header {
+    border-color: var(--admin-line);
+    background-color: #25333d;
+}
+
+:root[data-theme="dark"] .admin-layout .help-icon,
+:root[data-theme="dark"] .admin-layout .admin-empty-card code {
+    background: #34434e;
+    color: #8fe1e8;
+}
+
+:root[data-theme="dark"] .admin-layout .inventory-table th {
+    background: #1b2730;
+}
+
+:root[data-theme="dark"] .admin-layout .product-field-hint,
+:root[data-theme="dark"] .admin-layout .product-edit-field-hint,
+:root[data-theme="dark"] .admin-layout .product-actions a {
+    color: #75d2dc;
+}
+
+:root[data-theme="dark"] .admin-layout .admin-search-dialog {
+    border-color: var(--admin-line);
+    background: #202c35;
+    color: var(--admin-ink);
+}
+
+:root[data-theme="dark"] .admin-layout .admin-search-result,
+:root[data-theme="dark"] .admin-layout .admin-search-form input {
+    color: var(--admin-ink);
+}
+
+:root[data-theme="dark"] .admin-layout .admin-search-status,
+:root[data-theme="dark"] .admin-layout .admin-search-result-description,
+:root[data-theme="dark"] .admin-layout .admin-search-result-type,
+:root[data-theme="dark"] .admin-layout .admin-search-group h3,
+:root[data-theme="dark"] .admin-layout .admin-search-footer {
+    color: #a4b2bd;
+}
+
+:root[data-theme="dark"] .admin-layout .admin-search-form,
+:root[data-theme="dark"] .admin-layout .admin-search-footer {
+    border-color: var(--admin-line);
+}
+
+:root[data-theme="dark"] .admin-layout .admin-search-form button {
+    border-color: var(--admin-line);
+    background: #25333d;
+    color: #c1cdd5;
+}
+
+:root[data-theme="dark"] .admin-layout .admin-search-result:hover,
+:root[data-theme="dark"] .admin-layout .admin-search-result:focus-visible {
+    background: #2b3a44;
+}
+
+:root[data-theme="dark"] .admin-preference-theme,
+:root[data-theme="dark"] .admin-preference-language select {
+    border-color: var(--admin-line);
+    background: #202c35;
+    color: var(--admin-ink);
+}
+
+:root[data-theme="dark"] .admin-layout .catalog-feedback-success,
+:root[data-theme="dark"] .admin-layout .product-list-success,
+:root[data-theme="dark"] .admin-layout .product-detail-success,
+:root[data-theme="dark"] .admin-layout .inventory-feedback-success {
+    border-color: #276247;
+    background: #18392c;
+    color: #a8e7c4;
+}
+
+:root[data-theme="dark"] .admin-layout .catalog-feedback-error,
+:root[data-theme="dark"] .admin-layout .product-form-errors,
+:root[data-theme="dark"] .admin-layout .product-edit-errors,
+:root[data-theme="dark"] .admin-layout .inventory-feedback-error {
+    border-color: #74434a;
+    background: #3a252b;
+    color: #ffb8bd;
+}
+
+:root[data-theme="dark"] .admin-layout .product-status,
+:root[data-theme="dark"] .admin-layout .movement-badge,
+:root[data-theme="dark"] .admin-layout .alert-badge {
+    background-color: #34434e;
+    color: #e5edf2;
+}
+
+:root[data-theme="dark"] .app-shell .sidebar,
+:root[data-theme="dark"] .app-shell .help-card,
+:root[data-theme="dark"] .app-shell .admin-header,
+:root[data-theme="dark"] .app-shell .topbar,
+:root[data-theme="dark"] .app-shell .card,
+:root[data-theme="dark"] .app-shell .metric-group,
+:root[data-theme="dark"] .app-shell .admin-icon-button,
+:root[data-theme="dark"] .app-shell .admin-menu-toggle,
+:root[data-theme="dark"] .app-shell .admin-profile-dropdown,
+:root[data-theme="dark"] .app-shell .admin-empty-card,
+:root[data-theme="dark"] .app-shell .admin-search-dialog {
+    border-color: var(--line);
+    background-color: var(--surface);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] .app-shell .content,
+:root[data-theme="dark"] .app-shell .main {
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] .app-shell .data-status {
+    border-color: #59463b;
+    background: #332a27;
+    color: #efbd9d;
+}
+
+:root[data-theme="dark"] .app-shell .data-source-note {
+    border-color: #59463b;
+    background: #2a2523;
+    color: #e1c2ac;
+}
+
+:root[data-theme="dark"] .app-shell .metric-group-header p,
+:root[data-theme="dark"] .app-shell .metric-item dt,
+:root[data-theme="dark"] .app-shell .admin-profile-role,
+:root[data-theme="dark"] .app-shell .admin-profile-details span,
+:root[data-theme="dark"] .app-shell .admin-date {
+    color: #a4b2bd;
+}
+
+:root[data-theme="dark"] .app-shell .admin-breadcrumb-current,
+:root[data-theme="dark"] .app-shell .admin-profile-name {
+    color: #e5edf2;
+}
+
+:root[data-theme="dark"] .app-shell .metric-item {
+    border-color: #34434e;
+    background: #25333d;
+}
+
+:root[data-theme="dark"] .app-shell .help-icon {
+    background: #34434e;
+    color: #8fe1e8;
+}
+
+:root[data-theme="dark"] .app-shell .nav-link {
+    color: #c1cdd5;
+}
+
+:root[data-theme="dark"] .app-shell .nav-link:hover,
+:root[data-theme="dark"] .app-shell .nav-link.active {
+    background: #25333d;
+    color: #8fe1e8;
+}
+
+:root[data-theme="dark"] .app-shell .admin-profile-details {
+    border-color: #34434e;
+}
+
+:root[data-theme="dark"] .app-shell .admin-preference-theme,
+:root[data-theme="dark"] .app-shell .admin-preference-language select {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] .login-shell .card {
+    border-color: #34434e;
+    background: rgba(32, 44, 53, .97);
+}
+
+:root[data-theme="dark"] .login-shell .login-account-list,
+:root[data-theme="dark"] .login-shell .input-wrap input {
+    border-color: #34434e;
+    background: #19242c;
+    color: #e5edf2;
+}
+
+:root[data-theme="dark"] .login-shell .field-label,
+:root[data-theme="dark"] .login-shell .remember-label,
+:root[data-theme="dark"] .login-shell .login-account-list h2 {
+    color: #c1cdd5;
+}
+
+:root[data-theme="dark"] .login-shell .alert {
+    border-color: #74434a;
+    background: #3a252b;
+    color: #ffb8bd;
+}
+
+:root[data-theme="dark"] .login-shell .admin-preference-theme,
+:root[data-theme="dark"] .login-shell .admin-preference-language select {
+    border-color: #34434e;
+    background: #202c35;
+    color: #e5edf2;
+}
+
+.login-preferences {
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 1180px) {
+    .admin-layout .main {
+        width: calc(100% - 220px);
+    }
+
+    .admin-preference-language > span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    .admin-header-actions {
+        gap: 8px;
+    }
+
+    .admin-preference-theme {
+        width: 36px;
+        flex: 0 0 36px;
+        padding: 0;
+    }
+
+    .admin-preference-theme-label {
+        display: none;
+    }
+
+    .admin-preference-language select {
+        width: 64px;
+    }
+
+    .admin-layout .admin-date,
+    .app-shell .admin-date {
+        display: none;
+    }
+
+    .admin-layout .admin-profile-copy,
+    .admin-layout .admin-profile-trigger::after,
+    .app-shell .admin-profile-copy,
+    .app-shell .admin-profile-trigger::after {
+        display: none;
+    }
+
+    .admin-layout .admin-profile-trigger,
+    .app-shell .admin-profile-trigger {
+        gap: 0;
+        padding-left: 8px;
+    }
+
+    .admin-layout .admin-header-actions,
+    .app-shell .admin-header-actions {
+        flex: 0 0 auto;
+        min-width: 0;
+    }
+
+    .admin-layout .admin-icon-button,
+    .app-shell .admin-icon-button {
+        flex: 0 0 37px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-preference-theme {
+        width: 34px;
+        flex-basis: 34px;
+    }
+
+    .admin-preference-language select {
+        width: 58px;
+    }
+
+    .admin-layout .admin-header-left .admin-breadcrumb,
+    .app-shell .admin-header-left .admin-breadcrumb,
+    .admin-layout .admin-header-actions > [aria-label="Notifications"],
+    .app-shell .admin-header-actions > [aria-label="Notifications"] {
+        display: none;
+    }
+
+    .admin-layout .admin-breadcrumb-current,
+    .app-shell .admin-breadcrumb-current {
+        max-width: 90px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .admin-layout .admin-profile-menu,
+    .app-shell .admin-profile-menu {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .admin-layout .main {
+        width: 100%;
+    }
+
+    @media (max-width: 359px) {
+        body,
+        body.admin-body {
+            min-width: 0;
+        }
+    }
+
+    .admin-layout .admin-profile-menu:not([open]) .admin-profile-dropdown,
+    .app-shell .admin-profile-menu:not([open]) .admin-profile-dropdown {
+        display: none;
+    }
+
+    .admin-layout .admin-header-left,
+    .app-shell .admin-header-left {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}

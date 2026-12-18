@@ -101,12 +101,12 @@ $metricGroups = [
             <h1 id="page-title">Dashboard</h1>
             <p class="welcome">Welcome back, {{ auth()->user()->name }}. Here is your store at a glance.</p>
         </div>
-        <span class="data-status">Live data unavailable</span>
+        <span class="data-status">Partial data</span>
     </section>
 
     <p class="data-source-note" role="status">
-        Dashboard metrics will appear when customer, product, inventory, and order data sources are connected.
-        Values are unavailable, not zero.
+        Product counts use live records. Stock metrics appear after opening stock is entered. Sales, customer, and
+        order metrics remain unavailable until their data sources are connected.
     </p>
 
     <div class="metric-groups">
@@ -120,7 +120,7 @@ $metricGroups = [
                     @foreach ($group['metrics'] as $metric)
                         <div class="metric-item">
                             <dt>{{ $metric }}</dt>
-                            <dd>Unavailable</dd>
+                            <dd>{{ isset($dashboardMetrics[$metric]) ? number_format($dashboardMetrics[$metric]) : 'Unavailable' }}</dd>
                         </div>
                     @endforeach
                 </dl>

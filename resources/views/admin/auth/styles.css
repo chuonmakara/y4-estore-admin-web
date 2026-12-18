@@ -120,6 +120,38 @@
             text-align: center;
         }
 
+        .login-account-list {
+            margin: -10px 0 20px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 11px 13px;
+            background: #f8fbfc;
+        }
+
+        .login-account-list h2 {
+            margin: 0 0 6px;
+            color: #62727d;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+        }
+
+        .login-account-list ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .login-account-list li {
+            color: var(--teal-dark);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
         .form-fields {
             display: grid;
             gap: 17px;

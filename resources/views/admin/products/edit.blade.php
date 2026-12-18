@@ -7,6 +7,9 @@
         $productImages = old('images', $product->images ?? []);
         $productSpecifications = old('specifications', $product->specifications ?? []);
         $skuRecord = $product->skuRecord;
+        $selectedCategoryId = old('category_id', $product->category_id);
+        $selectedBrandId = old('brand_id', $product->brand_id);
+        $selectedCategory = $categories->firstWhere('id', (int) $selectedCategoryId);
     @endphp
 
     <section class="admin-page-heading product-edit-heading" aria-labelledby="product-edit-title">
@@ -39,27 +42,36 @@
                     <label for="edit-name">Product Name <span>*</span></label>
                     <input id="edit-name" name="name" type="text" value="{{ old('name', $product->name ?? '') }}" required>
                 </div>
-                <div class="product-edit-field">
-                    <label for="edit-category">Category</label>
-                    <select id="edit-category" name="category_id">
-                        <option value="">No category selected</option>
+                <div class="product-edit-field" data-category-brand-picker>
+                    <label for="edit-category">Category <span>*</span></label>
+                    <select id="edit-category" name="category_id" data-category-select required>
+                        <option value="">Select a category</option>
                         @foreach ($categories ?? [] as $category)
-                            <option value="{{ $category->id }}" @selected(old('category_id', $product->category_id ?? '') == $category->id)>
+                            <option value="{{ $category->id }}" @selected((string) $selectedCategoryId === (string) $category->id)>
                                 {{ $category->name }}
                             </option>
                         @endforeach
                     </select>
-                </div>
-                <div class="product-edit-field">
+                    @if ($categories->isEmpty())
+                        <a class="product-edit-field-hint" href="{{ route('catalog.index') }}">Add your first category</a>
+                    @endif
                     <label for="edit-brand">Brand</label>
-                    <select id="edit-brand" name="brand_id">
-                        <option value="">No brand selected</option>
-                        @foreach ($brands ?? [] as $brand)
-                            <option value="{{ $brand->id }}" @selected(old('brand_id', $product->brand_id ?? '') == $brand->id)>
+                    <select id="edit-brand" name="brand_id" data-brand-select
+                        data-brand-options="{{ json_encode($brandOptionsByCategory) }}"
+                        data-selected-brand="{{ $selectedBrandId }}"
+                        @disabled(!$selectedCategory || $selectedCategory->brands->isEmpty())>
+                        <option value="">
+                            {{ !$selectedCategory ? 'Select a category first' : ($selectedCategory->brands->isEmpty() ? 'No brands available' : 'Select a brand (optional)') }}
+                        </option>
+                        @foreach ($selectedCategory?->brands ?? [] as $brand)
+                            <option value="{{ $brand->id }}" @selected((string) $selectedBrandId === (string) $brand->id)>
                                 {{ $brand->name }}
                             </option>
                         @endforeach
                     </select>
+                    <span class="product-edit-field-hint" data-brand-message role="status" aria-live="polite">
+                        {{ $selectedCategory && $selectedCategory->brands->isEmpty() ? 'No brands available for this category.' : '' }}
+                    </span>
                 </div>
                 <div class="product-edit-field">
                     <label for="edit-model">Model</label>
@@ -250,6 +262,16 @@
         .product-edit-field { display: grid; align-content: start; gap: 7px; }
         .product-edit-field label { color: #425466; font-size: 13px; font-weight: 700; }
         .product-edit-field label span { color: #dc3545; }
+    }
+
+    .product-edit-field-hint {
+        color: var(--admin-primary);
+        font-size: 11px;
+        text-decoration: none;
+    }
+
+    .product-edit-field-hint:hover {
+        text-decoration: underline; }
         .product-edit-field input, .product-edit-field select, .product-edit-field textarea {
             width: 100%;
             min-width: 0;
@@ -309,6 +331,7 @@
 @endpush
 
 @push('scripts')
+    <script>{!! file_get_contents(resource_path('views/admin/products/category-brand.js')) !!}</script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             function bindRows(container, selector, prefix) {

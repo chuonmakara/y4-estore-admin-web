@@ -1655,6 +1655,239 @@
             line-height: 1.55;
         }
 
+        .app-shell .admin-header {
+            position: sticky;
+            z-index: 10;
+            top: 0;
+            display: flex;
+            min-height: 72px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 0 36px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(255, 255, 255, .94);
+            backdrop-filter: blur(12px);
+        }
+
+        .app-shell .admin-header-left,
+        .app-shell .admin-header-actions {
+            display: flex;
+            min-width: 0;
+            align-items: center;
+        }
+
+        .app-shell .admin-header-left {
+            gap: 11px;
+        }
+
+        .app-shell .admin-header-actions {
+            gap: 18px;
+        }
+
+        .app-shell .admin-breadcrumb {
+            color: #a1adb7;
+            font-size: 12px;
+        }
+
+        .app-shell .admin-breadcrumb-current {
+            overflow: hidden;
+            color: #52616d;
+            font-size: 12px;
+            font-weight: 650;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .app-shell .admin-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #657581;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .app-shell .admin-date svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: #8d9ba5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .app-shell .admin-icon-button {
+            position: relative;
+            display: grid;
+            width: 37px;
+            height: 37px;
+            place-items: center;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff;
+            color: #64737e;
+            cursor: pointer;
+            transition: color .18s ease, border-color .18s ease, background .18s ease;
+        }
+
+        .app-shell .admin-icon-button:hover {
+            border-color: #c9dfe1;
+            background: #f7fbfb;
+            color: var(--teal);
+        }
+
+        .app-shell .admin-icon-button svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .app-shell .admin-notification-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 7px;
+            height: 7px;
+            border: 1.5px solid #fff;
+            border-radius: 50%;
+            background: var(--coral);
+        }
+
+        .app-shell .admin-profile-menu {
+            position: relative;
+        }
+
+        .app-shell .admin-profile-trigger {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding-left: 18px;
+            border-left: 1px solid var(--line);
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .app-shell .admin-profile-trigger::-webkit-details-marker {
+            display: none;
+        }
+
+        .app-shell .admin-avatar {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            flex: 0 0 auto;
+            place-items: center;
+            border-radius: 50%;
+            background: #426d77;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .app-shell .admin-profile-trigger::after {
+            width: 7px;
+            height: 7px;
+            margin-left: 2px;
+            border-right: 1.5px solid #788691;
+            border-bottom: 1.5px solid #788691;
+            content: "";
+            transform: rotate(45deg) translateY(-2px);
+        }
+
+        .app-shell .admin-profile-menu[open] .admin-profile-trigger::after {
+            transform: rotate(225deg) translate(-1px, -1px);
+        }
+
+        .app-shell .admin-profile-copy {
+            display: grid;
+            gap: 2px;
+        }
+
+        .app-shell .admin-profile-name {
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .app-shell .admin-profile-role {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .app-shell .admin-profile-dropdown {
+            position: absolute;
+            z-index: 30;
+            top: calc(100% + 12px);
+            right: 0;
+            width: min(280px, calc(100vw - 32px));
+            padding: 8px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 12px 32px rgba(24, 48, 65, .14);
+        }
+
+        .app-shell .admin-profile-details {
+            display: grid;
+            gap: 4px;
+            padding: 10px 11px 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .app-shell .admin-profile-details strong,
+        .app-shell .admin-profile-details span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .app-shell .admin-profile-details strong {
+            font-size: 12px;
+        }
+
+        .app-shell .admin-profile-details span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .app-shell .admin-profile-logout {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 11px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #a94e41;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .app-shell .admin-profile-logout:hover {
+            background: #fff5f2;
+        }
+
+        .app-shell .admin-profile-logout svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .app-shell .admin-menu-toggle {
+            display: none;
+        }
+
         .metric-groups {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1740,4 +1973,149 @@
             .metric-item {
                 padding: 11px;
             }
+        }
+
+        @media (max-width: 640px) {
+            .app-shell .admin-header {
+                min-height: 62px;
+                padding: 0 16px;
+            }
+
+            .app-shell .admin-menu-toggle {
+                display: grid;
+                width: 34px;
+                height: 34px;
+                place-items: center;
+                padding: 0;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                background: #fff;
+                color: #61717c;
+                cursor: pointer;
+            }
+
+            .app-shell .admin-menu-toggle svg {
+                width: 18px;
+                height: 18px;
+                fill: none;
+                stroke: currentColor;
+                stroke-linecap: round;
+                stroke-width: 1.8;
+            }
+
+            .app-shell .admin-header-left {
+                gap: 9px;
+            }
+
+            .app-shell .admin-header-actions {
+                gap: 10px;
+            }
+
+            .app-shell .admin-date {
+                display: none;
+            }
+
+            .app-shell .admin-profile-trigger {
+                gap: 0;
+                padding-left: 10px;
+            }
+
+            .app-shell .admin-profile-copy,
+            .app-shell .admin-profile-trigger::after {
+                display: none;
+            }
+
+            .app-shell .admin-avatar {
+                width: 32px;
+                height: 32px;
+            }
+        }
+
+        .logout-dialog {
+            width: min(420px, calc(100vw - 32px));
+            padding: 0;
+            border: 0;
+            border-radius: 16px;
+            background: transparent;
+            color: #172b3a;
+            box-shadow: 0 24px 64px rgba(15, 35, 48, .24);
+        }
+
+        .logout-dialog::backdrop {
+            background: rgba(15, 35, 48, .48);
+            backdrop-filter: blur(3px);
+        }
+
+        .logout-dialog-card {
+            padding: 28px;
+            border: 1px solid #e2e9ed;
+            border-radius: 16px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .logout-dialog-icon {
+            display: grid;
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 16px;
+            place-items: center;
+            border-radius: 50%;
+            background: #fff1ed;
+            color: #d95f45;
+        }
+
+        .logout-dialog-icon svg {
+            width: 25px;
+            height: 25px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .logout-dialog h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .logout-dialog p {
+            margin: 8px 0 24px;
+            color: #748391;
+            line-height: 1.55;
+        }
+
+        .logout-dialog-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .logout-dialog-actions button {
+            min-height: 44px;
+            border-radius: 9px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logout-dialog-cancel {
+            border: 1px solid #dfe7eb;
+            background: #fff;
+            color: #52636f;
+        }
+
+        .logout-dialog-confirm {
+            border: 1px solid #d95f45;
+            background: #d95f45;
+            color: #fff;
+        }
+
+        .logout-dialog-cancel:hover {
+            background: #f5f8f9;
+        }
+
+        .logout-dialog-confirm:hover {
+            border-color: #c85038;
+            background: #c85038;
         }

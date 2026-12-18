@@ -45,4 +45,9 @@ class Product extends Model
     {
         return $this->hasOne(ProductSku::class);
     }
+
+    public function inventory(): HasOne
+    {
+        return $this->hasOne(Inventory::class);
+    }
 }

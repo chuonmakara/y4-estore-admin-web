@@ -50,13 +50,46 @@
         });
     });
 
+    var logoutDialog = document.getElementById('logoutDialog');
+    var cancelLogout = document.getElementById('cancelLogout');
+    var confirmLogout = document.getElementById('confirmLogout');
+    var logoutForm = null;
+
     document.querySelectorAll('[data-confirm-logout]').forEach(function (form) {
         form.addEventListener('submit', function (event) {
-            if (!window.confirm('Are you sure you want to sign out?')) {
-                event.preventDefault();
+            event.preventDefault();
+            logoutForm = form;
+
+            if (logoutDialog && typeof logoutDialog.showModal === 'function') {
+                logoutDialog.showModal();
+            } else if (window.confirm(window.AdminUi
+                ? window.AdminUi.t('Are you sure you want to sign out?')
+                : 'Are you sure you want to sign out?')) {
+                form.submit();
             }
         });
     });
+
+    if (logoutDialog && cancelLogout && confirmLogout) {
+        cancelLogout.addEventListener('click', function () {
+            logoutDialog.close();
+            logoutForm = null;
+        });
+
+        confirmLogout.addEventListener('click', function () {
+            if (logoutForm) {
+                logoutDialog.close();
+                logoutForm.submit();
+            }
+        });
+
+        logoutDialog.addEventListener('click', function (event) {
+            if (event.target === logoutDialog) {
+                logoutDialog.close();
+                logoutForm = null;
+            }
+        });
+    }
 
     document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') {

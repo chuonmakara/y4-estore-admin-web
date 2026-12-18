@@ -3,6 +3,11 @@
 @section('page-title', 'Create Product')
 
 @section('content')
+@php
+    $selectedCategoryId = old('category_id');
+    $selectedBrandId = old('brand_id');
+    $selectedCategory = $categories->firstWhere('id', (int) $selectedCategoryId);
+@endphp
 <section class="admin-page-heading product-page-heading" aria-labelledby="product-create-title">
     <div>
         <div class="admin-eyebrow">Product management</div>
@@ -40,28 +45,36 @@
                     placeholder="Enter product name" required>
             </div>
 
-            <div class="product-field">
-                <label for="category-id">Category</label>
-                <select id="category-id" name="category_id">
-                    <option value="">No category selected</option>
+            <div class="product-field" data-category-brand-picker>
+                <label for="category-id">Category <span>*</span></label>
+                <select id="category-id" name="category_id" data-category-select required>
+                    <option value="">Select a category</option>
                     @foreach ($categories ?? [] as $category)
-                    <option value="{{ $category->id }}" @selected(old('category_id')==$category->id)>
+                    <option value="{{ $category->id }}" @selected((string) $selectedCategoryId === (string) $category->id)>
                         {{ $category->name }}
                     </option>
                     @endforeach
                 </select>
-            </div>
-
-            <div class="product-field">
+                @if ($categories->isEmpty())
+                    <a class="product-field-hint" href="{{ route('catalog.index') }}">Add your first category</a>
+                @endif
                 <label for="brand-id">Brand</label>
-                <select id="brand-id" name="brand_id">
-                    <option value="">No brand selected</option>
-                    @foreach ($brands ?? [] as $brand)
-                    <option value="{{ $brand->id }}" @selected(old('brand_id')==$brand->id)>
-                        {{ $brand->name }}
+                <select id="brand-id" name="brand_id" data-brand-select
+                    data-brand-options="{{ json_encode($brandOptionsByCategory) }}"
+                    data-selected-brand="{{ $selectedBrandId }}"
+                    @disabled(!$selectedCategory || $selectedCategory->brands->isEmpty())>
+                    <option value="">
+                        {{ !$selectedCategory ? 'Select a category first' : ($selectedCategory->brands->isEmpty() ? 'No brands available' : 'Select a brand (optional)') }}
                     </option>
+                    @foreach ($selectedCategory?->brands ?? [] as $brand)
+                        <option value="{{ $brand->id }}" @selected((string) $selectedBrandId === (string) $brand->id)>
+                            {{ $brand->name }}
+                        </option>
                     @endforeach
                 </select>
+                <span class="product-field-hint" data-brand-message role="status" aria-live="polite">
+                    {{ $selectedCategory && $selectedCategory->brands->isEmpty() ? 'No brands available for this category.' : '' }}
+                </span>
             </div>
 
             <div class="product-field">
@@ -292,6 +305,16 @@
         color: #dc3545;
     }
 
+    .product-field-hint {
+        color: var(--admin-primary);
+        font-size: 11px;
+        text-decoration: none;
+    }
+
+    .product-field-hint:hover {
+        text-decoration: underline;
+    }
+
     .product-field input,
     .product-field select,
     .product-field textarea {
@@ -445,6 +468,7 @@
 @endpush
 
 @push('scripts')
+<script>{!! file_get_contents(resource_path('views/admin/products/category-brand.js')) !!}</script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         function bindRemoveButtons(container) {

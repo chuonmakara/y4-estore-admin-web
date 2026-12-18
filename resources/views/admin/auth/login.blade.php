@@ -5,12 +5,37 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b7285">
+    <script>
+        (function () {
+            var theme = localStorage.getItem('admin-theme');
+            var language = localStorage.getItem('admin-language');
+            document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+            document.documentElement.lang = language === 'km' ? 'km' : 'en';
+        }());
+    </script>
     <title>Sign in | E-Store Admin</title>
     <style>{!! file_get_contents(resource_path('views/admin/auth/styles.css')) !!}</style>
+    <style>{!! file_get_contents(resource_path('views/layouts/admin-theme.css')) !!}</style>
 </head>
 
 <body>
     <main class="login-shell">
+        <div class="admin-preference-controls login-preferences" aria-label="Display preferences">
+            <button class="admin-preference-theme" id="themeToggle" type="button" data-ui-control>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                </svg>
+                <span class="admin-preference-theme-label">Switch to dark mode</span>
+            </button>
+            <label class="admin-preference-language">
+                <span>Language</span>
+                <select id="languageSelect" data-ui-control aria-label="Language">
+                    <option value="en">English</option>
+                    <option value="km">ខ្មែរ</option>
+                </select>
+            </label>
+        </div>
         <a class="brand" href="{{ route('login') }}" aria-label="E-Store Admin sign in">
             <span class="brand-mark">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -24,6 +49,17 @@
             <div class="eyebrow">Store workspace</div>
             <h1 id="login-title">Welcome back</h1>
             <p class="intro">Sign in to manage your store and continue where you left off.</p>
+
+            @if ($loginEmails->isNotEmpty())
+                <section class="login-account-list" aria-label="Available account emails">
+                    <h2>Account emails</h2>
+                    <ul>
+                        @foreach ($loginEmails as $loginEmail)
+                            <li>{{ $loginEmail }}</li>
+                        @endforeach
+                    </ul>
+                </section>
+            @endif
 
             @if ($errors->any())
             <div class="alert" role="alert">
@@ -95,6 +131,7 @@
         <p class="footer">E-Store Admin · Authorized store team members only</p>
     </main>
     <script>{!! file_get_contents(resource_path('views/admin/auth/scripts.js')) !!}</script>
+    <script>{!! file_get_contents(resource_path('views/layouts/admin-ui.js')) !!}</script>
 </body>
 
 </html>

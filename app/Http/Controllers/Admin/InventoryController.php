@@ -3,52 +3,184 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Inventory;
+use App\Models\InventoryMovement;
+use App\Models\Product;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class InventoryController extends Controller
 {
-    public function index()
+    public function index(): View
     {
-        return response()->view('admin.inventory.index', [
-            'stocks' => [
-                ['product_id' => 'PRD-1001', 'name' => 'Minimalist Leather Tote', 'quantity' => 284, 'available' => 268, 'reserved' => 16, 'minimum' => 30, 'updated' => 'Dec 10, 2026'],
-                ['product_id' => 'PRD-1002', 'name' => 'Everyday Ceramic Mug', 'quantity' => 216, 'available' => 205, 'reserved' => 11, 'minimum' => 25, 'updated' => 'Dec 10, 2026'],
-                ['product_id' => 'PRD-1003', 'name' => 'Classic Cotton Shirt', 'quantity' => 189, 'available' => 176, 'reserved' => 13, 'minimum' => 20, 'updated' => 'Dec 09, 2026'],
-                ['product_id' => 'PRD-1004', 'name' => 'Wireless Travel Keyboard', 'quantity' => 42, 'available' => 38, 'reserved' => 4, 'minimum' => 50, 'updated' => 'Dec 09, 2026'],
-                ['product_id' => 'PRD-1005', 'name' => 'Portable Desk Lamp', 'quantity' => 18, 'available' => 14, 'reserved' => 4, 'minimum' => 25, 'updated' => 'Dec 08, 2026'],
-            ],
+        $stocks = Inventory::query()
+            ->with('product')
+            ->orderBy('product_id')
+            ->get()
+            ->map(fn (Inventory $inventory) => [
+                'product_id' => $inventory->product_id,
+                'name' => $inventory->product->name,
+                'quantity' => $inventory->quantity,
+                'available' => $inventory->quantity - $inventory->reserved_quantity,
+                'reserved' => $inventory->reserved_quantity,
+                'minimum' => $inventory->minimum_quantity,
+                'updated' => $inventory->updated_at->format('M d, Y'),
+            ]);
+
+        return view('admin.inventory.index', [
+            'stocks' => $stocks,
+            'products' => Product::query()
+                ->whereDoesntHave('inventory')
+                ->orderBy('name')
+                ->get(['id', 'name']),
         ]);
     }
 
-    public function stockIn()
+    public function store(Request $request): RedirectResponse
     {
-        return response()->view('admin.inventory.stock-in', [
-            'movements' => [
-                ['id' => 'MOV-8041', 'product_id' => 'PRD-1001', 'type' => 'Stock In', 'quantity' => 120, 'reason' => 'Purchase order received', 'staff_id' => 'STF-001', 'date' => 'Dec 10, 2026 09:42'],
-                ['id' => 'MOV-8038', 'product_id' => 'PRD-1003', 'type' => 'Stock In', 'quantity' => 75, 'reason' => 'Supplier restock', 'staff_id' => 'STF-004', 'date' => 'Dec 09, 2026 16:18'],
-                ['id' => 'MOV-8032', 'product_id' => 'PRD-1002', 'type' => 'Stock In', 'quantity' => 50, 'reason' => 'Purchase order received', 'staff_id' => 'STF-001', 'date' => 'Dec 08, 2026 11:05'],
-            ],
+        $validated = $request->validate([
+            'product_id' => ['required', 'integer', 'exists:products,id', 'unique:inventories,product_id'],
+            'quantity' => ['required', 'integer', 'min:0', 'max:4294967295'],
+            'reserved_quantity' => ['required', 'integer', 'min:0', 'lte:quantity', 'max:4294967295'],
+            'minimum_quantity' => ['required', 'integer', 'min:0', 'max:4294967295'],
+        ]);
+
+        DB::transaction(function () use ($validated) {
+            $inventory = Inventory::query()->create($validated);
+
+            if ($inventory->quantity > 0) {
+                $inventory->movements()->create([
+                    'type' => 'in',
+                    'quantity' => $inventory->quantity,
+                    'reason' => 'Opening stock',
+                    'user_id' => auth()->id(),
+                ]);
+            }
+        });
+
+        return redirect()
+            ->route('inventory.index')
+            ->with('success', 'Opening stock saved successfully.');
+    }
+
+    public function stockIn(): View
+    {
+        return view('admin.inventory.stock-in', [
+            'movements' => $this->movements('in'),
+            'inventories' => $this->inventories(),
         ]);
     }
 
-    public function stockOut()
+    public function storeStockIn(Request $request): RedirectResponse
     {
-        return response()->view('admin.inventory.stock-out', [
-            'movements' => [
-                ['id' => 'MOV-8040', 'product_id' => 'PRD-1002', 'type' => 'Stock Out', 'quantity' => 18, 'reason' => 'Customer order shipment', 'staff_id' => 'STF-002', 'date' => 'Dec 10, 2026 10:15'],
-                ['id' => 'MOV-8039', 'product_id' => 'PRD-1001', 'type' => 'Stock Out', 'quantity' => 12, 'reason' => 'Customer order shipment', 'staff_id' => 'STF-002', 'date' => 'Dec 10, 2026 08:30'],
-                ['id' => 'MOV-8035', 'product_id' => 'PRD-1005', 'type' => 'Stock Out', 'quantity' => 8, 'reason' => 'Damaged inventory', 'staff_id' => 'STF-003', 'date' => 'Dec 09, 2026 14:22'],
-            ],
+        return $this->recordMovement($request, 'in');
+    }
+
+    public function stockOut(): View
+    {
+        return view('admin.inventory.stock-out', [
+            'movements' => $this->movements('out'),
+            'inventories' => $this->inventories(),
         ]);
     }
 
-    public function lowStock()
+    public function storeStockOut(Request $request): RedirectResponse
     {
-        return response()->view('admin.inventory.low-stock', [
-            'alerts' => [
-                ['product_id' => 'PRD-1005', 'name' => 'Portable Desk Lamp', 'current' => 14, 'minimum' => 25, 'status' => 'Critical', 'created' => 'Dec 10, 2026'],
-                ['product_id' => 'PRD-1004', 'name' => 'Wireless Travel Keyboard', 'current' => 38, 'minimum' => 50, 'status' => 'Low', 'created' => 'Dec 10, 2026'],
-                ['product_id' => 'PRD-1008', 'name' => 'Canvas Day Backpack', 'current' => 9, 'minimum' => 20, 'status' => 'Critical', 'created' => 'Dec 09, 2026'],
-            ],
+        return $this->recordMovement($request, 'out');
+    }
+
+    public function lowStock(): View
+    {
+        $alerts = Inventory::query()
+            ->with('product')
+            ->whereRaw('(quantity - reserved_quantity) < minimum_quantity')
+            ->orderByRaw('(quantity - reserved_quantity) asc')
+            ->get()
+            ->map(function (Inventory $inventory) {
+                $available = $inventory->quantity - $inventory->reserved_quantity;
+
+                return [
+                    'product_id' => $inventory->product_id,
+                    'name' => $inventory->product->name,
+                    'current' => $available,
+                    'minimum' => $inventory->minimum_quantity,
+                    'status' => $available === 0 ? 'Critical' : 'Low',
+                    'created' => $inventory->updated_at->format('M d, Y'),
+                ];
+            });
+
+        return view('admin.inventory.low-stock', compact('alerts'));
+    }
+
+    private function inventories()
+    {
+        return Inventory::query()
+            ->with('product')
+            ->orderBy('product_id')
+            ->get();
+    }
+
+    private function movements(string $type)
+    {
+        return InventoryMovement::query()
+            ->with(['inventory.product', 'user'])
+            ->where('type', $type)
+            ->latest('id')
+            ->get()
+            ->map(fn (InventoryMovement $movement) => [
+                'id' => 'MOV-'.str_pad((string) $movement->id, 6, '0', STR_PAD_LEFT),
+                'product_id' => $movement->inventory->product_id,
+                'product_name' => $movement->inventory->product->name,
+                'type' => $movement->type === 'in' ? 'Stock In' : 'Stock Out',
+                'quantity' => $movement->quantity,
+                'reason' => $movement->reason,
+                'staff' => $movement->user?->name ?? '—',
+                'date' => $movement->created_at->format('M d, Y H:i'),
+            ]);
+    }
+
+    private function recordMovement(Request $request, string $type): RedirectResponse
+    {
+        $validated = $request->validate([
+            'product_id' => ['required', 'integer', 'exists:inventories,product_id'],
+            'quantity' => ['required', 'integer', 'min:1', 'max:4294967295'],
+            'reason' => ['required', 'string', 'max:255'],
         ]);
+
+        DB::transaction(function () use ($validated, $type) {
+            $inventory = Inventory::query()
+                ->where('product_id', $validated['product_id'])
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $available = $inventory->quantity - $inventory->reserved_quantity;
+            if ($type === 'in' && $validated['quantity'] > 4294967295 - $inventory->quantity) {
+                throw ValidationException::withMessages([
+                    'quantity' => 'The resulting stock quantity exceeds the supported limit.',
+                ]);
+            }
+
+            if ($type === 'out' && $validated['quantity'] > $available) {
+                throw ValidationException::withMessages([
+                    'quantity' => 'The stock-out quantity cannot exceed available stock.',
+                ]);
+            }
+
+            $inventory->quantity += $type === 'in' ? $validated['quantity'] : -$validated['quantity'];
+            $inventory->save();
+            $inventory->movements()->create([
+                'type' => $type,
+                'quantity' => $validated['quantity'],
+                'reason' => $validated['reason'],
+                'user_id' => auth()->id(),
+            ]);
+        });
+
+        return redirect()
+            ->route($type === 'in' ? 'inventory.stock-in' : 'inventory.stock-out')
+            ->with('success', $type === 'in' ? 'Stock received successfully.' : 'Stock removed successfully.');
     }
 }

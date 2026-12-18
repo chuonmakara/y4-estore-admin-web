@@ -250,6 +250,43 @@
     margin-top: auto;
 }
 
+.admin-layout .help-card {
+    margin: 0 3px 17px;
+    padding: 14px;
+    border: 1px solid #e8f0f1;
+    border-radius: 12px;
+    background: #f7fbfb;
+}
+
+.admin-layout .help-icon {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    margin-bottom: 10px;
+    border-radius: 9px;
+    background: #e2f4f4;
+    color: var(--admin-primary);
+}
+
+.admin-layout .help-icon .icon {
+    width: 17px;
+    height: 17px;
+}
+
+.admin-layout .help-card strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+}
+
+.admin-layout .help-card p {
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: 11px;
+    line-height: 1.55;
+}
+
 .admin-layout .admin-sidebar-user {
     display: flex;
     align-items: center;
@@ -265,8 +302,8 @@
     flex: 0 0 auto;
     place-items: center;
     border-radius: 50%;
-    background: #f1d8c6;
-    color: #76563f;
+    background: #426d77;
+    color: #fff;
     font-size: 11px;
     font-weight: 750;
 }
@@ -577,6 +614,279 @@
     display: none;
 }
 
+.admin-layout .inventory-heading {
+    align-items: center;
+}
+
+.admin-layout .inventory-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.admin-layout .inventory-button {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px;
+    border: 1px solid var(--admin-primary);
+    border-radius: 8px;
+    background: var(--admin-primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-layout .inventory-button-secondary {
+    border-color: var(--admin-line);
+    background: #fff;
+    color: var(--admin-ink);
+}
+
+.admin-layout .inventory-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--admin-line);
+}
+
+.admin-layout .inventory-tabs a {
+    margin-bottom: -1px;
+    padding: 11px 14px;
+    border-bottom: 2px solid transparent;
+    color: var(--admin-muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-layout .inventory-tabs a:hover,
+.admin-layout .inventory-tabs a.active {
+    border-bottom-color: var(--admin-primary);
+    color: var(--admin-primary);
+}
+
+.admin-layout .inventory-panel {
+    overflow: hidden;
+    border: 1px solid var(--admin-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(23, 43, 58, .04);
+}
+
+.admin-layout .inventory-panel-header {
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--admin-line);
+}
+
+.admin-layout .inventory-panel-header h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+}
+
+.admin-layout .inventory-panel-header p {
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+.admin-layout .inventory-entry-panel {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--admin-line);
+    background: #fcfdfd;
+}
+
+.admin-layout .inventory-entry-panel h2 {
+    margin: 0 0 14px;
+    font-size: 14px;
+}
+
+.admin-layout .inventory-entry-form {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.5fr) repeat(3, minmax(110px, 1fr)) auto;
+    align-items: end;
+    gap: 12px;
+}
+
+.admin-layout .inventory-movement-form {
+    grid-template-columns: minmax(200px, 1.5fr) minmax(130px, .7fr) minmax(180px, 1fr) auto;
+}
+
+.admin-layout .inventory-entry-form label {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+    color: #536571;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.admin-layout .inventory-entry-form input,
+.admin-layout .inventory-entry-form select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    border: 1px solid var(--admin-line);
+    border-radius: 8px;
+    padding: 0 10px;
+    background: #fff;
+    color: var(--admin-ink);
+    font: inherit;
+    font-size: 12px;
+}
+
+.admin-layout .inventory-entry-form input:focus,
+.admin-layout .inventory-entry-form select:focus {
+    border-color: var(--admin-primary);
+    outline: 3px solid rgba(11, 114, 133, .12);
+}
+
+.admin-layout .inventory-entry-form .inventory-button {
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.admin-layout .inventory-field-error {
+    color: #b44d3a;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.admin-layout .inventory-feedback {
+    margin: 0 0 16px;
+    border: 1px solid;
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: 12px;
+}
+
+.admin-layout .inventory-feedback-success {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.admin-layout .inventory-feedback-error {
+    margin: 12px 0 0;
+    border-color: #fecaca;
+    background: #fff7f7;
+    color: #b42318;
+}
+
+.admin-layout .inventory-form-hint {
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+.admin-layout .inventory-search input {
+    width: 220px;
+    height: 38px;
+    border: 1px solid var(--admin-line);
+    border-radius: 8px;
+    padding: 0 12px;
+    color: var(--admin-ink);
+}
+
+.admin-layout .inventory-table-wrap {
+    overflow-x: auto;
+}
+
+.admin-layout .inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.admin-layout .inventory-table th,
+.admin-layout .inventory-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #edf1f3;
+    text-align: left;
+}
+
+.admin-layout .inventory-table th {
+    background: #fafcfc;
+    color: #82909a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .35px;
+    text-transform: uppercase;
+}
+
+.admin-layout .inventory-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-layout .inventory-table tbody tr:hover {
+    background: #fbfdfd;
+}
+
+.admin-layout .inventory-table td {
+    color: #536571;
+    font-size: 12px;
+}
+
+.admin-layout .inventory-table td strong {
+    display: block;
+    color: var(--admin-ink);
+}
+
+.admin-layout .inventory-product-name {
+    display: block;
+    margin-top: 4px;
+    color: var(--admin-muted);
+    font-size: 11px;
+}
+
+.admin-layout .stock-value,
+.admin-layout .movement-badge,
+.admin-layout .alert-badge {
+    display: inline-flex;
+    min-height: 24px;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.admin-layout .stock-value {
+    background: #e9f6f4;
+    color: #0b7285;
+}
+
+.admin-layout .stock-value.low {
+    background: #fff1ee;
+    color: #c25a42;
+}
+
+.admin-layout .movement-badge.in {
+    background: #e9f6f4;
+    color: #087485;
+}
+
+.admin-layout .movement-badge.out {
+    background: #fff3ef;
+    color: #c75f45;
+}
+
+.admin-layout .alert-badge.low {
+    background: #fff7e6;
+    color: #9a6b10;
+}
+
+.admin-layout .alert-badge.critical {
+    background: #fff0ed;
+    color: #b44d3a;
+}
+
 @media (max-width: 1180px) {
     .admin-layout .admin-sidebar {
         width: 220px;
@@ -602,7 +912,60 @@
     }
 }
 
+@media (max-width: 920px) {
+    .admin-layout .inventory-entry-form,
+    .admin-layout .inventory-movement-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-layout .inventory-entry-form .inventory-button {
+        grid-column: 1 / -1;
+    }
+}
+
 @media (max-width: 640px) {
+    .admin-layout .inventory-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-layout .inventory-actions {
+        width: 100%;
+    }
+
+    .admin-layout .inventory-button {
+        flex: 1;
+    }
+
+    .admin-layout .inventory-tabs {
+        overflow-x: auto;
+    }
+
+    .admin-layout .inventory-tabs a {
+        flex: 0 0 auto;
+    }
+
+    .admin-layout .inventory-panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-layout .inventory-entry-form,
+    .admin-layout .inventory-movement-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-layout .inventory-search,
+    .admin-layout .inventory-search input {
+        width: 100%;
+    }
+
+    .admin-layout .inventory-table th,
+    .admin-layout .inventory-table td {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
     .admin-layout .admin-sidebar {
         width: 260px;
         transform: translateX(-100%);
@@ -700,6 +1063,95 @@
         right: 12px;
         bottom: 12px;
     }
+}
+
+.logout-dialog {
+    width: min(420px, calc(100vw - 32px));
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    color: #172b3a;
+    box-shadow: 0 24px 64px rgba(15, 35, 48, .24);
+}
+
+.logout-dialog::backdrop {
+    background: rgba(15, 35, 48, .48);
+    backdrop-filter: blur(3px);
+}
+
+.logout-dialog-card {
+    padding: 28px;
+    border: 1px solid #e2e9ed;
+    border-radius: 16px;
+    background: #fff;
+    text-align: center;
+}
+
+.logout-dialog-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 16px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff1ed;
+    color: #d95f45;
+}
+
+.logout-dialog-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.logout-dialog h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.logout-dialog p {
+    margin: 8px 0 24px;
+    color: #748391;
+    line-height: 1.55;
+}
+
+.logout-dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.logout-dialog-actions button {
+    min-height: 44px;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.logout-dialog-cancel {
+    border: 1px solid #dfe7eb;
+    background: #fff;
+    color: #52636f;
+}
+
+.logout-dialog-confirm {
+    border: 1px solid #d95f45;
+    background: #d95f45;
+    color: #fff;
+}
+
+.logout-dialog-cancel:hover {
+    background: #f5f8f9;
+}
+
+.logout-dialog-confirm:hover {
+    border-color: #c85038;
+    background: #c85038;
 }
 
 @media (prefers-reduced-motion: reduce) {

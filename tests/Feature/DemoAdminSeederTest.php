@@ -39,7 +39,7 @@ class DemoAdminSeederTest extends TestCase
         $admin->refresh();
         $this->assertSame('Existing Account Owner', $admin->name);
         $this->assertSame('Staff', $admin->role);
-        $this->assertTrue(Hash::check('88889999', $admin->password));
+        $this->assertTrue(Hash::check('existing-password', $admin->password));
         $this->assertDatabaseCount('users', 1);
     }
 }

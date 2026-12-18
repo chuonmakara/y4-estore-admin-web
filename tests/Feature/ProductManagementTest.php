@@ -17,6 +17,7 @@ class ProductManagementTest extends TestCase
     {
         $category = Category::create(['name' => 'Electronics']);
         $brand = Brand::create(['name' => 'Example Brand']);
+        $category->brands()->attach($brand);
 
         $response = $this->actingAs(User::factory()->create())
             ->post(route('products.store'), [
@@ -69,8 +70,10 @@ class ProductManagementTest extends TestCase
 
     public function test_product_update_allows_its_existing_sku_and_updates_related_rows(): void
     {
+        $category = Category::create(['name' => 'Product category']);
         $product = Product::create([
             'name' => 'Old product',
+            'category_id' => $category->id,
             'cost_price' => 10,
             'selling_price' => 20,
             'status' => 'active',
@@ -83,6 +86,7 @@ class ProductManagementTest extends TestCase
         $response = $this->actingAs(User::factory()->create())
             ->put(route('products.update', $product), [
                 'name' => 'Updated product',
+                'category_id' => $category->id,
                 'cost_price' => '12.00',
                 'selling_price' => '24.00',
                 'status' => 'active',
