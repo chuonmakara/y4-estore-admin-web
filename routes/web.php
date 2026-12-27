@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\Auth\AuthController;
+use App\Http\Controllers\Admin\OrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -46,4 +47,15 @@ Route::middleware('auth')->group(function () {
     }
 
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+});
+
+
+Route::controller(OrderController::class)->prefix('admin/orders')->name('orders.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/{order}', 'show')->name('show');
+    Route::post('/{order}/confirm', 'confirm')->name('confirm');
+    Route::post('/{order}/prepare', 'prepare')->name('prepare');
+    Route::post('/{order}/ship', 'ship')->name('ship');
+    Route::post('/{order}/deliver', 'deliver')->name('deliver');
+    Route::post('/{order}/cancel', 'cancel')->name('cancel');
 });
