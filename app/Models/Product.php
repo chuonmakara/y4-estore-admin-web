@@ -9,17 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Product extends Model
 {
-    protected $fillable = [
-        'name',
-        'description',
-        'category_id',
-        'brand_id',
-        'model',
-        'cost_price',
-        'selling_price',
-        'warranty_period',
-        'status',
-    ];
+    protected $guarded = ['id'];
 
     public function category(): BelongsTo
     {
