@@ -1,0 +1,4 @@
+.pm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.pm-stats strong { display: block; font-size: 24px; margin-top: 6px; color: #0b6b7a; }
+.pm-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.pm-select { max-width: 200px; }

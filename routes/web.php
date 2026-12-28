@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\Auth\AuthController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\CustomerController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -49,6 +51,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 });
 
+// Order Management route
 
 Route::controller(OrderController::class)->prefix('admin/orders')->name('orders.')->group(function () {
     Route::get('/', 'index')->name('index');
@@ -58,4 +61,27 @@ Route::controller(OrderController::class)->prefix('admin/orders')->name('orders.
     Route::post('/{order}/ship', 'ship')->name('ship');
     Route::post('/{order}/deliver', 'deliver')->name('deliver');
     Route::post('/{order}/cancel', 'cancel')->name('cancel');
+});
+
+// Payment Management route
+
+Route::controller(PaymentController::class)->prefix('admin/payments')->name('payments.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/export', 'export')->name('export');
+
+    Route::get('/{payment}', 'show')->name('show');
+Route::post('/{payment}/verify', 'verify')->name('verify');
+Route::post('/{payment}/approve', 'approve')->name('approve');
+Route::post('/{payment}/reject', 'reject')->name('reject');
+Route::post('/{payment}/cash-received', 'markCashReceived')->name('cash');
+Route::post('/{payment}/refund', 'refund')->name('refund');
+});
+
+// Customer Management route 
+Route::controller(CustomerController::class)->prefix('admin/customers')->name('customers.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/{customer}', 'show')->name('show');
+    Route::post('/{customer}/disable', 'disable')->name('disable');
+    Route::post('/{customer}/enable', 'enable')->name('enable');
+    Route::post('/{customer}/reset-link', 'sendResetLink')->name('reset');
 });
